@@ -2,6 +2,7 @@ package com.javiersc.gradle.project.test.extensions
 
 import java.io.File
 import org.gradle.api.Project
+import org.gradle.api.internal.project.ProjectInternal
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.io.CleanupMode
 import org.junit.jupiter.api.io.TempDir
@@ -26,11 +27,19 @@ public open class GradleProjectTest : GradleProjectTestApi {
                 .withName(name)
                 .withParent(parent)
                 .withProjectDir(projectDir)
-                .withGradleUserHomeDir(gradleUserHomeDir)
+                .withGradleUserHomeDir(gradleUserHomeDir ?: defaultGradleUserHomeDir)
                 .build()
 
         test.run { project.execute() }
     }
+
+    override fun Project.evaluate() {
+        val project: ProjectInternal = this as ProjectInternal
+        project.evaluate()
+    }
+
+    private val defaultGradleUserHomeDir: File =
+        File("build/project-builder/gradle-user-home").absoluteFile
 }
 
 public fun interface ProjectTest {

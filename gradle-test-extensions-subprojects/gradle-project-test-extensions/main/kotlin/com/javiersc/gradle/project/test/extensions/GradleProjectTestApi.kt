@@ -13,4 +13,6 @@ public interface GradleProjectTestApi : GradleCommonTestApi {
         gradleUserHomeDir: File? = null,
         test: ProjectTest,
     )
+
+    public fun Project.evaluate()
 }
