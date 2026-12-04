@@ -4,17 +4,25 @@
 
 ### Added
 
-- `Project.evaluate()` to `GradleProjectTestApi` to evaluate the project built by `gradleProjectTest`
-
 ### Changed
 
 ### Deprecated
 
 ### Fixed
 
-- `gradleProjectTest` default Gradle user home locked on Windows the `@TempDir` cleanup, now it is `build/project-builder/gradle-user-home`
-
 ### Removed
+
+### Updated
+
+## [1.0.0-alpha.35] - 2026-12-04
+
+### Added
+
+- `Project.evaluate()` to `GradleProjectTestApi` to evaluate the project built by `gradleProjectTest`
+
+### Fixed
+
+- `gradleProjectTest` default Gradle user home locked on Windows the `@TempDir` cleanup, now it is `build/project-builder/gradle-user-home`
 
 ### Updated
 
@@ -386,7 +394,9 @@
 - `gradle-ext` project
 - `gradle-testkit-ext` project
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.34...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.35...HEAD
+
+[1.0.0-alpha.35]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.34...1.0.0-alpha.35
 
 [1.0.0-alpha.34]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.33...1.0.0-alpha.34
 
