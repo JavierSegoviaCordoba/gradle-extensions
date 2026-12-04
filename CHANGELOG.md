@@ -4,11 +4,15 @@
 
 ### Added
 
+- `Project.evaluate()` to `GradleProjectTestApi` to evaluate the project built by `gradleProjectTest`
+
 ### Changed
 
 ### Deprecated
 
 ### Fixed
+
+- `gradleProjectTest` default Gradle user home locked on Windows the `@TempDir` cleanup, now it is `build/project-builder/gradle-user-home`
 
 ### Removed
 
