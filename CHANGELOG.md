@@ -10,6 +10,9 @@
 
 ### Fixed
 
+- `local.properties` and `gradle-local.properties` lookup accessing the parent projects, which is not
+  compatible with Gradle Isolated Projects
+
 ### Removed
 
 ### Updated

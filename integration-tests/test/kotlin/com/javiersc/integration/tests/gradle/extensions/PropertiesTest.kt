@@ -95,4 +95,15 @@ internal class PropertiesTest : GradleTestKitTest() {
                 .shouldContain("prop.priority: 55")
         }
     }
+
+    @Test
+    fun `isolated projects 1`() {
+        gradleTestKitTest("gradle-extensions/properties/isolated-projects-1") {
+            withArguments("help")
+            build()
+                .output
+                .shouldContain("gradle.local.prop.string: world")
+                .shouldContain("local.prop.string: hello")
+        }
+    }
 }
