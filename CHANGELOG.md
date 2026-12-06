@@ -14,7 +14,7 @@
 
 ### Updated
 
-- `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.22.0`
+- `com.javiersc.hubdle:com.javiersc.hubdle.gradle.plugin -> 0.23.0`
 
 ## [1.0.0-alpha.35] - 2026-12-04
 
