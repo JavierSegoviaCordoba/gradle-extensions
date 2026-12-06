@@ -5,13 +5,11 @@ import org.gradle.api.Project
 import org.gradle.api.initialization.Settings
 
 internal fun findFileRecursivelyInProjects(fileName: String, project: Project): File? {
-    val file: File = project.file(fileName)
-    val parentProject: Project? = project.parent
-    return when {
-        file.exists() -> file
-        parentProject != null -> findFileRecursivelyInProjects(fileName, parentProject)
-        else -> null
-    }
+    val rootDir: File = project.isolated.rootProject.projectDirectory.asFile
+    val projectDir: File = project.layout.projectDirectory.asFile
+    return generateSequence(projectDir) { dir: File -> dir.parentFile.takeIf { dir != rootDir } }
+        .map { dir: File -> dir.resolve(fileName) }
+        .firstOrNull(File::exists)
 }
 
 internal fun findFileRecursivelyInSettings(fileName: String, settings: Settings): File? {
