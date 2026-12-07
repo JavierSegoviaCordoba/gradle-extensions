@@ -10,10 +10,16 @@
 
 ### Fixed
 
+### Removed
+
+### Updated
+
+## [1.0.0-alpha.36] - 2026-12-07
+
+### Fixed
+
 - `local.properties` and `gradle-local.properties` lookup accessing the parent projects, which is not
   compatible with Gradle Isolated Projects
-
-### Removed
 
 ### Updated
 
@@ -399,7 +405,9 @@
 - `gradle-ext` project
 - `gradle-testkit-ext` project
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.35...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.36...HEAD
+
+[1.0.0-alpha.36]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.35...1.0.0-alpha.36
 
 [1.0.0-alpha.35]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.34...1.0.0-alpha.35
 
