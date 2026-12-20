@@ -1,7 +1,7 @@
 hubdle {
     config {
         analysis()
-        coverage()
+        binaryCompatibilityValidator()
         documentation {
             api()
         }
@@ -24,5 +24,9 @@ hubdle {
                 }
             }
         }
+    }
+
+    gradle { //
+        testKit()
     }
 }
