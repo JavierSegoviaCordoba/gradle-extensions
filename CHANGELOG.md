@@ -4,13 +4,6 @@
 
 ### Added
 
-- `Project.pluginUnderTestClasspath(vararg projects: ProjectDependency)`, temporary, which adds
-  projects to the classpath of the plugin under test, for the functional tests that apply the
-  plugins of a project that depends on this one
-- `GradleTestKitTest` writes the `pluginUnderTestRepository` and `pluginUnderTestVersion` Gradle
-  properties in the sandboxes, with the repository and the version that the Gradle TestKit plugin
-  (`com.autonomousapps.testkit`) publishes before the functional tests run
-
 ### Changed
 
 ### Deprecated
@@ -18,6 +11,19 @@
 ### Fixed
 
 ### Removed
+
+### Updated
+
+## [1.0.0-alpha.37] - 2026-12-20
+
+### Added
+
+- `Project.pluginUnderTestClasspath(vararg projects: ProjectDependency)`, temporary, which adds
+  projects to the classpath of the plugin under test, for the functional tests that apply the
+  plugins of a project that depends on this one
+- `GradleTestKitTest` writes the `pluginUnderTestRepository` and `pluginUnderTestVersion` Gradle
+  properties in the sandboxes, with the repository and the version that the Gradle TestKit plugin
+  (`com.autonomousapps.testkit`) publishes before the functional tests run
 
 ### Updated
 
@@ -415,7 +421,9 @@
 - `gradle-ext` project
 - `gradle-testkit-ext` project
 
-[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.36...HEAD
+[Unreleased]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.37...HEAD
+
+[1.0.0-alpha.37]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.36...1.0.0-alpha.37
 
 [1.0.0-alpha.36]: https://github.com/JavierSegoviaCordoba/gradle-extensions/compare/1.0.0-alpha.35...1.0.0-alpha.36
 
