@@ -8,3 +8,7 @@ public final class com/javiersc/gradle/plugin/extensions/Plugin$DefaultImpls {
 	public static fun javaApply (Lcom/javiersc/gradle/plugin/extensions/Plugin;Ljava/lang/Object;)V
 }
 
+public final class com/javiersc/gradle/plugin/extensions/PluginUnderTestClasspathKt {
+	public static final fun pluginUnderTestClasspath (Lorg/gradle/api/Project;[Lorg/gradle/api/artifacts/ProjectDependency;)V
+}
+
