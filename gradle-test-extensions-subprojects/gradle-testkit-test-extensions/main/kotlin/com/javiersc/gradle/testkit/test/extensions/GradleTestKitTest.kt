@@ -24,6 +24,8 @@ public open class GradleTestKitTest : GradleTestKitTestApi {
 
         if (sandboxPath != null) resourceFile(sandboxPath).copyRecursively(projectDir)
 
+        projectDir.writePluginUnderTestProperties()
+
         val runner =
             GradleRunner.create().apply {
                 withDebug(debug)
@@ -93,3 +95,26 @@ public open class GradleTestKitTest : GradleTestKitTestApi {
 public fun interface TestKitTest {
     public fun GradleRunner.execute()
 }
+
+/**
+ * Writes the repository and the version of the plugin under test that the Gradle TestKit plugin
+ * (`com.autonomousapps.testkit`) publishes before the functional tests run, as the
+ * `pluginUnderTestRepository` and `pluginUnderTestVersion` Gradle properties of the sandbox, so its
+ * settings can apply the plugin from that repository instead of `withPluginClasspath()`.
+ */
+private fun File.writePluginUnderTestProperties() {
+    val repository: String = System.getProperty(PLUGIN_UNDER_TEST_REPOSITORY) ?: return
+    val version: String = System.getProperty(PLUGIN_UNDER_TEST_VERSION) ?: return
+    val properties: File = resolve("gradle.properties")
+    val content: String = if (properties.exists()) properties.readText() else ""
+    val separator: String = if (content.isEmpty() || content.endsWith("\n")) "" else "\n"
+    val repositoryPath: String = repository.replace("\\", "/")
+    properties.writeText(
+        "$content$separator" +
+            "pluginUnderTestRepository=$repositoryPath\n" +
+            "pluginUnderTestVersion=$version\n"
+    )
+}
+
+private const val PLUGIN_UNDER_TEST_REPOSITORY: String = "com.autonomousapps.plugin-under-test.repo"
+private const val PLUGIN_UNDER_TEST_VERSION: String = "com.autonomousapps.plugin-under-test.version"
